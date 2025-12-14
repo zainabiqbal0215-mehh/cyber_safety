@@ -1,0 +1,232 @@
+/* =====================
+   GLOBAL RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #eaf6ff;
+  color: #0f3557;
+  line-height: 1.6;
+}
+
+/* =====================
+   HEADER & NAVBAR
+===================== */
+header {
+  background: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: #1e88e5;
+}
+
+nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #0f3557;
+  font-weight: 500;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #1e88e5;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =====================
+   HERO SECTION (HOME)
+===================== */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(
+    rgba(30, 136, 229, 0.15),
+    rgba(30, 136, 229, 0.15)
+  );
+}
+
+.hero-text {
+  background: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  animation: fadeUp 1s ease;
+}
+
+.hero-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: #1e88e5;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+}
+
+/* =====================
+   GRID LAYOUT (THREATS & PREVENTION)
+===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 3rem 2rem;
+}
+.grid{
+  margin-bottom:2rem;
+}.wide-card{
+  grid-column:span 2;
+}
+
+@media(max-width:768px){
+  .wide-card{
+    grid-column:span 1;
+  }
+}
+
+/* =====================
+   SVG CARD DESIGN
+===================== */
+.svg-card {
+  background: #ffffff;
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.svg-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.svg-card svg {
+  margin-bottom: 1rem;
+  transition: transform 0.4s ease;
+}
+
+.svg-card:hover svg {
+  transform: scale(1.08);
+}
+
+.svg-card p {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+/* =====================
+   CONTENT SECTION (HOME / ABOUT)
+===================== */
+.content {
+  display: flex;
+  gap: 2.5rem;
+  padding: 3rem 2rem;
+  align-items: center;
+}
+
+.content h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #1e88e5;
+}
+
+.content p {
+  max-width: 600px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer{
+  background:#1e88e5;
+  color:white;
+  text-align:center;
+  padding:1.5rem 1rem;
+  margin-top:3rem;
+  font-size:0.95rem;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================
+   RESPONSIVE DESIGN
+===================== */
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  nav a {
+    margin: 0 0.6rem;
+  }
+
+  .hero-text h2 {
+    font-size: 1.7rem;
+  }
+}
+.text-box{
+  flex:1;
+}
+
+.image-box{
+  flex:0.9;
+  text-align:center;
+}
+
+.image-box img{
+  width:100%;
+  max-width:420px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
